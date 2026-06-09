@@ -1,0 +1,13 @@
+*.iml
+.gradle
+build
+.idea
+.kotlin
+.sisyphus
+local.properties
+captures
+*.apk
+*.aab
+*.jks
+*.keystore
+INJECTOR.rar

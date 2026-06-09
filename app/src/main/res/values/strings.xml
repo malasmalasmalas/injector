@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Injector</string>
+    <string name="ritual_label">Injector Ritual</string>
+    <string name="widget_description">Injector ritual quick actions — Global / Brand / Model / Spoof / Wipe</string>
+</resources>

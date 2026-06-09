@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Resizable widget. Default footprint is 3×3 cells (~210×210dp on Pixel),
+  but the launcher can scale freely between minResize (110dp ~= 1.5 cells)
+  and the full screen grid. Some launchers (Nova, OEM) only show resize
+  handles when (minResize < min < target), so we keep min* and minResize*
+  distinct and well below the target.
+
+  Note: targetCellWidth/targetCellHeight (API 31+) and minWidth/minHeight
+  (older API) work together — older launchers fall back to dp.
+-->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:initialLayout="@layout/widget_ritual"
+    android:minWidth="180dp"
+    android:minHeight="180dp"
+    android:minResizeWidth="110dp"
+    android:minResizeHeight="110dp"
+    android:maxResizeWidth="640dp"
+    android:maxResizeHeight="640dp"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellWidth="3"
+    android:targetCellHeight="3"
+    android:widgetCategory="home_screen"
+    android:previewImage="@drawable/widget_preview"
+    android:updatePeriodMillis="0"
+    android:description="@string/widget_description" />

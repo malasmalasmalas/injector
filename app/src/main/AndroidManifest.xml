@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- App picker reads every installed package's label + icon. Android 11+
+         requires the QUERY_ALL_PACKAGES special permission OR a <queries>
+         block listing each pkg; since the picker is a generic browse UI we
+         take the broad permission. -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="QueryAllPackagesPermission" />
+
+    <application
+        android:name=".InjectorApp"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Injector"
+        tools:targetApi="34">
+
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.Injector" />
+
+        <activity
+            android:name=".ui.RitualActivity"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_ritual"
+            android:label="@string/ritual_label"
+            android:theme="@style/Theme.Injector.Terminal"
+            android:taskAffinity=""
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="injector" />
+            </intent-filter>
+        </activity>
+
+        <!-- Post-boot auto-install UI: shows APK install progress after reboot -->
+        <activity
+            android:name=".ui.PostBootInstallerActivity"
+            android:exported="true"
+            android:label="Injector — Auto Install"
+            android:theme="@style/Theme.Injector.Terminal"
+            android:launchMode="singleTop"
+            android:showOnLockScreen="true"
+            android:turnScreenOn="true" />
+
+        <!-- Home-screen widget: 5-button ritual launcher -->
+        <receiver
+            android:name=".widget.RitualWidget"
+            android:exported="true"
+            android:label="@string/ritual_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="io.injector.widget.REFRESH" />
+                <action android:name="io.injector.widget.RUN_RITUAL" />
+                <action android:name="io.injector.widget.RUN_RITUAL.WIPE_ONLY" />
+                <action android:name="io.injector.widget.RUN_RITUAL.BRAND_SAMSUNG" />
+                <action android:name="io.injector.widget.RUN_RITUAL.BRAND_VIVO" />
+                <action android:name="io.injector.widget.RUN_RITUAL.BRAND_OPPO" />
+                <action android:name="io.injector.widget.RUN_RITUAL.BRAND_XIAOMI" />
+                <action android:name="io.injector.widget.RUN_RITUAL.BRAND_REALME" />
+                <action android:name="io.injector.widget.RUN_RITUAL.BRAND_NUBIA" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/ritual_widget_info" />
+        </receiver>
+
+        <!-- Boot receiver: clears RUNNING marker after reboot so the widget
+             doesn't show "RUNNING…" forever when ritual triggered a reboot. -->
+        <receiver
+            android:name=".widget.BootReceiver"
+            android:exported="true">
+            <intent-filter android:priority="999">
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

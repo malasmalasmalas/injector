@@ -1,0 +1,373 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Injector widget — compact 3×3 grid layout.
+  Tight outer padding (3dp) so the visible card hugs the launcher cell
+  edges; inner spacing kept small so all rows still fit on a 3×3 cell
+  footprint without truncation. User can resize freely via long-press.
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="3dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/widget_bg"
+        android:padding="6dp">
+
+        <!-- Header -->
+        <LinearLayout
+            android:id="@+id/header_root"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingBottom="4dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text=" ▶ INJECTOR"
+                android:textColor="#FF00FF41"
+                android:textSize="10sp"
+                android:fontFamily="monospace"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/header_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="●"
+                android:textColor="#FF00FF41"
+                android:textSize="10sp"
+                android:fontFamily="monospace"
+                android:paddingEnd="4dp" />
+        </LinearLayout>
+
+        <!-- Info row 1: Brand / Model / Android -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="3dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:padding="4dp"
+                android:background="@drawable/widget_info_bg">
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="BRAND"
+                    android:textColor="#FF608060"
+                    android:textSize="7sp"
+                    android:fontFamily="monospace"
+                    android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/info_brand"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="—"
+                    android:textColor="#FF00FF41"
+                    android:textSize="9sp"
+                    android:fontFamily="monospace"
+                    android:maxLines="1"
+                    android:ellipsize="end" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="2dp"
+                android:orientation="vertical"
+                android:padding="4dp"
+                android:background="@drawable/widget_info_bg">
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="MODEL"
+                    android:textColor="#FF608060"
+                    android:textSize="7sp"
+                    android:fontFamily="monospace"
+                    android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/info_model"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="—"
+                    android:textColor="#FF00FF41"
+                    android:textSize="9sp"
+                    android:fontFamily="monospace"
+                    android:maxLines="1"
+                    android:ellipsize="end" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="2dp"
+                android:orientation="vertical"
+                android:padding="4dp"
+                android:background="@drawable/widget_info_bg">
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="ANDROID"
+                    android:textColor="#FF608060"
+                    android:textSize="7sp"
+                    android:fontFamily="monospace"
+                    android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/info_android"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="—"
+                    android:textColor="#FF00FF41"
+                    android:textSize="9sp"
+                    android:fontFamily="monospace"
+                    android:maxLines="1"
+                    android:ellipsize="end" />
+            </LinearLayout>
+        </LinearLayout>
+
+
+        <!-- Info row 2: Serial / SSAID / Patch -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="4dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:padding="4dp"
+                android:background="@drawable/widget_info_bg">
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="SERIAL"
+                    android:textColor="#FF608060"
+                    android:textSize="7sp"
+                    android:fontFamily="monospace"
+                    android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/info_serial"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="—"
+                    android:textColor="#FF00FF41"
+                    android:textSize="9sp"
+                    android:fontFamily="monospace"
+                    android:maxLines="1"
+                    android:ellipsize="end" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="2dp"
+                android:orientation="vertical"
+                android:padding="4dp"
+                android:background="@drawable/widget_info_bg">
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="SSAID"
+                    android:textColor="#FF608060"
+                    android:textSize="7sp"
+                    android:fontFamily="monospace"
+                    android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/info_ssaid"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="—"
+                    android:textColor="#FF00FF41"
+                    android:textSize="9sp"
+                    android:fontFamily="monospace"
+                    android:maxLines="1"
+                    android:ellipsize="end" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="2dp"
+                android:orientation="vertical"
+                android:padding="4dp"
+                android:background="@drawable/widget_info_bg">
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="PATCH"
+                    android:textColor="#FF608060"
+                    android:textSize="7sp"
+                    android:fontFamily="monospace"
+                    android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/info_patch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="—"
+                    android:textColor="#FF00FF41"
+                    android:textSize="9sp"
+                    android:fontFamily="monospace"
+                    android:maxLines="1"
+                    android:ellipsize="end" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Action row: Wipe / Refresh -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="3dp">
+
+            <TextView
+                android:id="@+id/btn_wipe"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:padding="5dp"
+                android:gravity="center"
+                android:text="WIPE"
+                android:textColor="#FF00FF41"
+                android:textSize="9sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace"
+                android:background="@drawable/widget_button_bg" />
+
+            <TextView
+                android:id="@+id/btn_refresh"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="2dp"
+                android:padding="5dp"
+                android:gravity="center"
+                android:text="↻"
+                android:textColor="#FF00FF41"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace"
+                android:background="@drawable/widget_button_bg" />
+        </LinearLayout>
+
+        <!-- Brand row 1: Samsung / Vivo / OPPO -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="3dp">
+
+            <TextView
+                android:id="@+id/btn_brand_samsung"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:padding="5dp"
+                android:gravity="center"
+                android:text="SAMSUNG"
+                android:textColor="#FF41A0FF"
+                android:textSize="8sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace"
+                android:background="@drawable/widget_button_bg" />
+
+            <TextView
+                android:id="@+id/btn_brand_vivo"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="2dp"
+                android:padding="5dp"
+                android:gravity="center"
+                android:text="VIVO"
+                android:textColor="#FF41A0FF"
+                android:textSize="8sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace"
+                android:background="@drawable/widget_button_bg" />
+
+            <TextView
+                android:id="@+id/btn_brand_oppo"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="2dp"
+                android:padding="5dp"
+                android:gravity="center"
+                android:text="OPPO"
+                android:textColor="#FF41A0FF"
+                android:textSize="8sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace"
+                android:background="@drawable/widget_button_bg" />
+        </LinearLayout>
+
+        <!-- Brand row 2: Xiaomi / Realme / Nubia -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/btn_brand_xiaomi"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:padding="5dp"
+                android:gravity="center"
+                android:text="XIAOMI"
+                android:textColor="#FF41A0FF"
+                android:textSize="8sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace"
+                android:background="@drawable/widget_button_bg" />
+
+            <TextView
+                android:id="@+id/btn_brand_realme"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="2dp"
+                android:padding="5dp"
+                android:gravity="center"
+                android:text="REALME"
+                android:textColor="#FF41A0FF"
+                android:textSize="8sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace"
+                android:background="@drawable/widget_button_bg" />
+
+            <TextView
+                android:id="@+id/btn_brand_nubia"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="2dp"
+                android:padding="5dp"
+                android:gravity="center"
+                android:text="NUBIA"
+                android:textColor="#FF41A0FF"
+                android:textSize="8sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace"
+                android:background="@drawable/widget_button_bg" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>
