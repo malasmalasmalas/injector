@@ -54,11 +54,9 @@ dan reset jejak tracking.
 │   └── widget/                 # Home screen widget
 ├── common/                     # Shared module
 │   └── src/.../common/         # SpoofProfile, BrandProfileFactory,
-│                                 SpoofGenerator, Constants
+|                              SpoofGenerator, Constants
 ├── scripts/
-│   ├── realme.sh               # Standalone Realme spoofer
-│   └── xiaomi.sh               # Standalone Xiaomi spoofer
-├── xiaomi.sh                   # Root-level Xiaomi script
+|
 └── CHANGELOG.md
 ```
 
